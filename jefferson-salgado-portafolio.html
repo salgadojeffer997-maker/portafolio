@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<title>Jefferson Salgado — Tiendas Shopify que venden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF8;
+    --ink:#16181C;
+    --green:#2D5C3F;
+    --sand:#D8CDBE;
+    --stone:#6B7280;
+    --line:rgba(22,24,28,0.14);
+    --max:1180px;
+    color-scheme: light only;
+  }
+  html{color-scheme: light only; background:#FAFAF8;}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:#FAFAF8 !important;
+    color:#16181C;
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;}
+  a{color:inherit;}
+
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--green);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,248,0.9);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 32px;
+    max-width:var(--max); margin:0 auto;
+  }
+  .brand{
+    font-family:'Archivo', sans-serif;
+    font-weight:800;
+    font-size:18px;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+  }
+  .nav-tag{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    color:var(--stone);
+    text-transform:uppercase;
+  }
+  .nav-links{display:flex; gap:32px; font-size:14px;}
+  .nav-links a{text-decoration:none; color:var(--ink); position:relative;}
+  .nav-links a::after{
+    content:''; position:absolute; left:0; right:0; bottom:-6px; height:1px;
+    background:var(--green); transform:scaleX(0); transform-origin:left;
+    transition:transform .25s ease;
+  }
+  .nav-links a:hover::after{transform:scaleX(1);}
+  .nav-cta{
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+    border:1px solid var(--ink);
+    padding:9px 18px;
+    border-radius:2px;
+    text-decoration:none;
+    transition:background .2s ease, color .2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--paper);}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:64px 0 0;}
+  .hero-top{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:50px;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  .hero-copy h1{
+    font-family:'Archivo', sans-serif;
+    font-weight:700;
+    font-size:clamp(44px, 6.4vw, 88px);
+    line-height:0.98;
+    letter-spacing:-0.02em;
+    margin:0 0 30px;
+  }
+  .hero-copy p.lede{
+    font-size:17px;
+    line-height:1.6;
+    color:var(--stone);
+    max-width:420px;
+    margin:0 0 36px;
+  }
+  .hero-arrow{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:54px; height:54px;
+    border:1px solid var(--ink);
+    border-radius:50%;
+    text-decoration:none;
+    color:var(--ink);
+    transition:background .2s ease, color .2s ease, transform .2s ease;
+    font-size:20px;
+  }
+  .hero-arrow:hover{background:var(--ink); color:var(--paper); transform:translateX(3px);}
+
+  /* mockup laptop */
+  .laptop{position:relative; width:100%; max-width:560px; margin-left:auto;}
+  .laptop-screen{
+    background:var(--ink);
+    border-radius:14px 14px 4px 4px;
+    padding:14px 14px 8px;
+    box-shadow:0 30px 60px -30px rgba(22,24,28,0.35);
+  }
+  .laptop-inner{
+    background:#fff;
+    border-radius:4px;
+    overflow:hidden;
+    aspect-ratio:16/11;
+  }
+  .store-nav{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 18px; border-bottom:1px solid var(--line);
+    font-family:'Space Mono', monospace; font-size:9px; letter-spacing:0.06em;
+    color:var(--stone); text-transform:uppercase;
+  }
+  .store-nav b{color:var(--ink); font-family:'Archivo',sans-serif; font-size:11px; letter-spacing:0.04em;}
+  .store-nav-links{display:flex; gap:14px;}
+  .store-hero{
+    display:grid; grid-template-columns:1fr 1fr;
+    height:calc(100% - 40px);
+  }
+  .store-hero-text{
+    padding:22px 18px; display:flex; flex-direction:column; justify-content:center;
+  }
+  .store-hero-text .tag{
+    font-family:'Space Mono', monospace; font-size:8px; color:var(--green);
+    text-transform:uppercase; letter-spacing:0.08em; margin-bottom:8px;
+  }
+  .store-hero-text h4{
+    font-family:'Archivo', sans-serif; font-weight:700; font-size:17px;
+    line-height:1.08; margin:0 0 10px; color:var(--ink);
+  }
+  .store-hero-text .link{font-size:9px; color:var(--ink); font-weight:600;}
+  .store-hero-visual{
+    background:linear-gradient(145deg, var(--sand), #fff);
+    display:flex; align-items:center; justify-content:center;
+    position:relative;
+  }
+  .store-hero-visual .product{
+    width:64%; height:64%; border-radius:50% 50% 46% 46%;
+    background:linear-gradient(160deg,#fff,var(--sand));
+    border:1px solid rgba(22,24,28,0.08);
+  }
+  .laptop-base{
+    height:14px;
+    background:linear-gradient(to bottom, #3a3d42, #1c1e22);
+    border-radius:0 0 10px 10px;
+    margin:0 -6px;
+    position:relative;
+  }
+  .laptop-base::after{
+    content:''; position:absolute; left:50%; top:0; transform:translateX(-50%);
+    width:70px; height:5px; background:#0e0f11; border-radius:0 0 6px 6px;
+  }
+
+  /* ---------- Benefits strip ---------- */
+  .benefits{
+    border-top:1px solid var(--line);
+    margin-top:70px;
+    padding:48px 0;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:36px;
+  }
+  .benefit-icon{
+    width:30px; height:30px; margin-bottom:18px;
+    stroke:var(--ink); fill:none; stroke-width:1.4;
+  }
+  .benefit h3{
+    font-family:'Archivo', sans-serif; font-weight:700; font-size:13px;
+    letter-spacing:0.04em; text-transform:uppercase; margin:0 0 10px;
+  }
+  .benefit p{font-size:14px; color:var(--stone); line-height:1.55; margin:0;}
+  @media (max-width:880px){
+    .hero-grid{grid-template-columns:1fr;}
+    .laptop{max-width:440px; margin:0 auto;}
+    .benefits{grid-template-columns:repeat(2,1fr); gap:30px;}
+  }
+
+  /* ---------- Section heading pattern ---------- */
+  .section{padding:90px 0; border-bottom:1px solid var(--line);}
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    gap:24px; margin-bottom:54px; flex-wrap:wrap;
+  }
+  .section-label{
+    font-family:'Space Mono', monospace;
+    font-size:13px; color:var(--green); letter-spacing:0.04em;
+    margin-bottom:14px; display:block; text-transform:uppercase;
+  }
+  .section h2{
+    font-family:'Archivo', sans-serif;
+    font-weight:700;
+    font-size:clamp(28px, 3.6vw, 46px);
+    margin:0;
+    letter-spacing:-0.015em;
+    line-height:1.05;
+  }
+  .section-note{
+    font-size:15px; color:var(--stone); max-width:320px; line-height:1.5;
+  }
+
+  /* ---------- Services ---------- */
+  .services{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    border:1px solid var(--line);
+    border-radius:3px;
+    overflow:hidden;
+  }
+  .service{
+    padding:38px 30px;
+    border-right:1px solid var(--line);
+    background:#fff;
+    transition:background .2s ease;
+  }
+  .service:last-child{border-right:none;}
+  .service:hover{background:#fdfdfc;}
+  .service-tag{
+    font-family:'Space Mono', monospace;
+    font-size:12px; color:var(--stone);
+    text-transform:uppercase; letter-spacing:0.05em;
+    margin-bottom:18px; display:block;
+  }
+  .service h3{
+    font-family:'Archivo', sans-serif;
+    font-weight:700; font-size:21px; margin:0 0 14px; letter-spacing:-0.01em;
+  }
+  .service p{
+    font-size:15px; line-height:1.65; color:var(--stone); margin:0 0 18px;
+  }
+  .service ul{list-style:none; margin:0; padding:0;}
+  .service li{
+    font-size:14px; color:var(--ink);
+    padding:8px 0; border-top:1px dotted var(--line);
+    display:flex; gap:10px;
+  }
+  .service li::before{content:'—'; color:var(--green); flex-shrink:0;}
+  @media (max-width:880px){
+    .services{grid-template-columns:1fr;}
+    .service{border-right:none; border-bottom:1px solid var(--line);}
+    .service:last-child{border-bottom:none;}
+  }
+
+  /* ---------- Process ---------- */
+  .process{display:flex; flex-direction:column;}
+  .step{
+    display:grid;
+    grid-template-columns:90px 1fr 1fr;
+    gap:32px;
+    padding:32px 0;
+    border-top:1px solid var(--line);
+    align-items:start;
+  }
+  .step:first-child{border-top:none;}
+  .step-num{
+    font-family:'Archivo', sans-serif; font-size:38px; font-weight:700; color:var(--sand);
+    line-height:1;
+  }
+  .step h3{
+    font-family:'Archivo', sans-serif;
+    font-size:20px; font-weight:700; margin:0 0 8px; letter-spacing:-0.01em;
+  }
+  .step p{font-size:14.5px; color:var(--stone); line-height:1.6; margin:0; max-width:380px;}
+  .step-meta{
+    font-family:'Space Mono', monospace;
+    font-size:12px; color:var(--green);
+    text-align:right; padding-top:6px;
+  }
+  @media (max-width:700px){
+    .step{grid-template-columns:50px 1fr; }
+    .step-meta{display:none;}
+    .step-num{font-size:28px;}
+  }
+
+  /* ---------- Receipt (secondary signature element) ---------- */
+  .receipt{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:3px;
+    max-width:380px;
+    padding:26px 28px 22px;
+    font-family:'Space Mono', monospace;
+  }
+  .receipt-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:11px; letter-spacing:0.05em; color:var(--stone);
+    border-bottom:1px dashed var(--line);
+    padding-bottom:14px; margin-bottom:14px;
+    text-transform:uppercase;
+  }
+  .receipt-row{
+    display:flex; justify-content:space-between;
+    font-size:13.5px;
+    padding:7px 0;
+    border-bottom:1px dotted var(--line);
+  }
+  .receipt-row:last-of-type{border-bottom:none;}
+  .receipt-row span:first-child{color:var(--ink);}
+  .receipt-row span:last-child{color:var(--stone);}
+  .receipt-total{
+    display:flex; justify-content:space-between;
+    margin-top:14px; padding-top:14px;
+    border-top:1px solid var(--ink);
+    font-size:14px; font-weight:700;
+  }
+  .receipt-total span:last-child{color:var(--green);}
+
+  /* ---------- Proof strip ---------- */
+  .proof{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line); border-radius:3px; overflow:hidden;
+  }
+  .proof div{
+    padding:30px 24px; border-right:1px solid var(--line);
+    background:#fff;
+  }
+  .proof div:last-child{border-right:none;}
+  .proof .num{
+    font-family:'Archivo', sans-serif; font-weight:800;
+    font-size:32px; color:var(--green); margin-bottom:6px;
+  }
+  .proof .lab{font-size:13px; color:var(--stone); line-height:1.4;}
+  @media (max-width:700px){
+    .proof{grid-template-columns:repeat(2,1fr);}
+    .proof div{border-bottom:1px solid var(--line);}
+  }
+
+  /* ---------- Cases ---------- */
+  .cases{display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:3px; overflow:hidden;}
+  .case{
+    background:#fff; padding:34px 30px;
+    display:grid; grid-template-columns:1.1fr 0.5fr 0.5fr 0.4fr;
+    gap:20px; align-items:center;
+  }
+  .case-name{font-family:'Archivo', sans-serif; font-weight:700; font-size:18px;}
+  .case-tag{font-family:'Space Mono', monospace; font-size:12px; color:var(--stone);}
+  .case-arrow{text-align:right; color:var(--stone); font-size:18px;}
+  @media (max-width:760px){
+    .case{grid-template-columns:1fr; gap:8px; text-align:left;}
+    .case-arrow{text-align:left;}
+  }
+
+  /* ---------- Contact ---------- */
+  .contact{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px;
+  }
+  .contact h2{
+    font-family:'Archivo', sans-serif; font-weight:700;
+    font-size:clamp(30px,4vw,48px); line-height:1.04; margin:0 0 22px; letter-spacing:-0.015em;
+  }
+  .contact p{color:var(--stone); font-size:16px; line-height:1.6; max-width:440px;}
+  .contact-list{margin-top:34px; font-family:'Space Mono', monospace; font-size:14px;}
+  .contact-list a{text-decoration:none; display:block; padding:12px 0; border-top:1px dashed var(--line);}
+  .contact-list a:first-child{border-top:none;}
+  .contact-list a:hover{color:var(--green);}
+  form{
+    background:#fff; border:1px solid var(--line); border-radius:3px;
+    padding:32px;
+  }
+  .field{margin-bottom:20px;}
+  label{
+    display:block; font-family:'Space Mono', monospace; font-size:12px;
+    color:var(--stone); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.04em;
+  }
+  input, textarea, select{
+    width:100%; border:1px solid var(--line); border-radius:2px;
+    padding:12px 14px; font-family:'Inter',sans-serif; font-size:14.5px;
+    background:var(--paper); color:var(--ink);
+  }
+  input:focus, textarea:focus, select:focus{
+    outline:none; border-color:var(--green);
+  }
+  textarea{resize:vertical; min-height:90px;}
+  .submit-btn{
+    width:100%; background:var(--ink); color:var(--paper);
+    border:none; padding:15px; font-family:'Space Mono', monospace;
+    font-size:14px; border-radius:2px; cursor:pointer;
+    transition:background .2s ease;
+  }
+  .submit-btn:hover{background:var(--green);}
+  @media (max-width:800px){ .contact{grid-template-columns:1fr;} }
+
+  /* ---------- Footer ---------- */
+  footer{padding:40px 0;}
+  .foot-row{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:13px; color:var(--stone); flex-wrap:wrap; gap:12px;
+  }
+  .foot-row .brand-foot{color:var(--ink); font-family:'Archivo',sans-serif; font-weight:700; letter-spacing:0.01em; text-transform:none;}
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">Jefferson Salgado</div>
+    <div class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#casos">Resultados</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="#contacto" class="nav-cta">Cotizar →</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="nav-tag">Desarrollo Shopify</span>
+      <span class="nav-tag">Estrategia Meta Ads</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy reveal">
+        <h1>Creamos tiendas que venden.</h1>
+        <p class="lede">Llevamos tu negocio de Instagram a una tienda online profesional en Shopify, con las campañas listas para traer clientes desde el día uno.</p>
+        <a href="#contacto" class="hero-arrow" aria-label="Ir a contacto">→</a>
+      </div>
+
+      <div class="laptop reveal">
+        <div class="laptop-screen">
+          <div class="laptop-inner">
+            <div class="store-nav">
+              <b>AURORA</b>
+              <div class="store-nav-links">
+                <span>Tienda</span><span>Colección</span><span>Nosotros</span>
+              </div>
+            </div>
+            <div class="store-hero">
+              <div class="store-hero-text">
+                <span class="tag">Nueva colección</span>
+                <h4>Diseñada para lo esencial.</h4>
+                <span class="link">Ver colección →</span>
+              </div>
+              <div class="store-hero-visual">
+                <div class="product"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+      </div>
+    </div>
+
+    <div class="benefits">
+      <div class="benefit reveal">
+        <svg class="benefit-icon" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5"/><path d="M12 12v10"/></svg>
+        <h3>Shopify</h3>
+        <p>Tiendas rápidas, seguras y diseñadas para vender.</p>
+      </div>
+      <div class="benefit reveal">
+        <svg class="benefit-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+        <h3>Meta Ads</h3>
+        <p>Campañas estratégicas que atraen clientes y generan ventas.</p>
+      </div>
+      <div class="benefit reveal">
+        <svg class="benefit-icon" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
+        <h3>Impulso de ventas</h3>
+        <p>Estrategias que convierten visitantes en clientes recurrentes.</p>
+      </div>
+      <div class="benefit reveal">
+        <svg class="benefit-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/></svg>
+        <h3>Acompañamiento</h3>
+        <p>No estás solo. Te acompaño en cada paso del camino.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-label">Servicios</span>
+        <h2>Todo lo que tu tienda necesita para vender.</h2>
+      </div>
+      <p class="section-note">Tres frentes que normalmente requieren tres proveedores distintos. Aquí los manejas con una sola persona.</p>
+    </div>
+
+    <div class="services reveal">
+      <div class="service">
+        <span class="service-tag">Tienda</span>
+        <h3>Desarrollo Shopify</h3>
+        <p>Tu tienda construida desde cero: estructura, diseño, productos y checkout listos para recibir clientes.</p>
+        <ul>
+          <li>Diseño de tema y personalización</li>
+          <li>Carga y organización de catálogo</li>
+          <li>Pagos, envíos e impuestos configurados</li>
+          <li>Optimización de velocidad y móvil</li>
+        </ul>
+      </div>
+      <div class="service">
+        <span class="service-tag">Tráfico</span>
+        <h3>Campañas en Meta Ads</h3>
+        <p>Campañas en Facebook e Instagram pensadas para llevar compradores directo a tu tienda, no solo visitas.</p>
+        <ul>
+          <li>Definición de audiencia y objetivos</li>
+          <li>Creación y prueba de anuncios</li>
+          <li>Seguimiento de conversiones (Pixel/CAPI)</li>
+          <li>Reportes claros de gasto y resultado</li>
+        </ul>
+      </div>
+      <div class="service">
+        <span class="service-tag">Crecimiento</span>
+        <h3>Tienda + Ads integrados</h3>
+        <p>Cuando la tienda y la campaña las construye la misma persona, todo está alineado desde el primer clic.</p>
+        <ul>
+          <li>Páginas de producto pensadas para anuncios</li>
+          <li>Ajustes según el rendimiento real</li>
+          <li>Acompañamiento durante el lanzamiento</li>
+          <li>Escalado progresivo del presupuesto</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="height:30px"></div>
+
+    <div class="receipt reveal">
+      <div class="receipt-head"><span>Orden de servicio</span><span>#JS-0142</span></div>
+      <div class="receipt-row"><span>Tienda Shopify desde cero</span><span>incluida</span></div>
+      <div class="receipt-row"><span>Configuración de pagos y envíos</span><span>incluida</span></div>
+      <div class="receipt-row"><span>Campaña Meta Ads (setup)</span><span>incluida</span></div>
+      <div class="receipt-total"><span>Listo para vender</span><span>100%</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="proceso">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-label">Proceso</span>
+        <h2>De la idea a la primera venta.</h2>
+      </div>
+      <p class="section-note">Un orden de trabajo claro, para que sepas exactamente en qué etapa está tu proyecto.</p>
+    </div>
+
+    <div class="process reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div>
+          <h3>Diagnóstico</h3>
+          <p>Entiendo tu producto, tu margen y a quién le quieres vender, antes de tocar una sola pantalla.</p>
+        </div>
+        <div class="step-meta">1–2 días</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div>
+          <h3>Construcción de la tienda</h3>
+          <p>Diseño y desarrollo tu tienda en Shopify: catálogo, pagos, envíos y checkout listos para operar.</p>
+        </div>
+        <div class="step-meta">5–10 días</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div>
+          <h3>Lanzamiento de campañas</h3>
+          <p>Configuro y enciendo las campañas en Meta Ads con seguimiento de conversiones desde el día uno.</p>
+        </div>
+        <div class="step-meta">3–5 días</div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div>
+          <h3>Escalado</h3>
+          <p>Reviso resultados, ajusto anuncios y presupuesto, y escalo lo que está funcionando.</p>
+        </div>
+        <div class="step-meta">continuo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="casos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-label">Resultados</span>
+        <h2>Cómo se ve el trabajo en marcha.</h2>
+      </div>
+      <p class="section-note">Espacio reservado para tus próximos proyectos: cada tienda lanzada se documenta aquí con sus números reales.</p>
+    </div>
+
+    <div class="proof reveal">
+      <div><div class="num">100%</div><div class="lab">de los proyectos incluyen tienda + estrategia de ads</div></div>
+      <div><div class="num">1</div><div class="lab">solo punto de contacto, de la idea al primer pedido</div></div>
+      <div><div class="num">A–Z</div><div class="lab">desarrollo completo, no plantillas a medio terminar</div></div>
+      <div><div class="num">24h</div><div class="lab">tiempo de respuesta a cotizaciones</div></div>
+    </div>
+
+    <div style="height:28px"></div>
+
+    <div class="cases reveal">
+      <div class="case">
+        <div class="case-name">Próximo proyecto</div>
+        <div class="case-tag">Moda / accesorios</div>
+        <div class="case-tag">Tienda + Meta Ads</div>
+        <div class="case-arrow">＋</div>
+      </div>
+      <div class="case">
+        <div class="case-name">Próximo proyecto</div>
+        <div class="case-tag">Belleza / cuidado personal</div>
+        <div class="case-tag">Tienda + Meta Ads</div>
+        <div class="case-arrow">＋</div>
+      </div>
+      <div class="case">
+        <div class="case-name">Próximo proyecto</div>
+        <div class="case-tag">Hogar / decoración</div>
+        <div class="case-tag">Tienda + Meta Ads</div>
+        <div class="case-arrow">＋</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contacto" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="contact">
+      <div class="reveal">
+        <span class="section-label">Contacto</span>
+        <h2>Hablemos de tu tienda.</h2>
+        <p>Cuéntame qué quieres vender y a quién. Te respondo con una propuesta clara: qué incluye, cuánto toma y cuál es la inversión.</p>
+        <div class="contact-list">
+          <a href="mailto:salgadojeffer997@gmail.com">salgadojeffer997@gmail.com</a>
+          <a href="https://wa.me/573001159670">+57 300 115 9670</a>
+          <a href="https://instagram.com/">Instagram</a>
+        </div>
+      </div>
+
+      <form class="reveal" onsubmit="event.preventDefault(); this.querySelector('.submit-btn').textContent='Mensaje enviado ✓';">
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" type="text" placeholder="¿Cómo te llamas?" required>
+        </div>
+        <div class="field">
+          <label for="negocio">Tu negocio o producto</label>
+          <input id="negocio" type="text" placeholder="¿Qué vendes o quieres vender?">
+        </div>
+        <div class="field">
+          <label for="servicio">Qué necesitas</label>
+          <select id="servicio">
+            <option>Tienda Shopify desde cero</option>
+            <option>Campañas en Meta Ads</option>
+            <option>Tienda + campañas (ambos)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mensaje">Cuéntame más</label>
+          <textarea id="mensaje" placeholder="Detalles de tu proyecto, presupuesto estimado, fecha en mente..."></textarea>
+        </div>
+        <button class="submit-btn" type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <span class="brand-foot">Jefferson Salgado</span>
+      <span>Transformamos negocios en marcas digitales.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, {threshold: 0.12});
+  els.forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
